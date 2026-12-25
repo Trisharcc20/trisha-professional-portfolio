@@ -1,24 +1,31 @@
 # Trisha Chakrabarti · Engineering portfolio
 
-**[Visit the portfolio](https://trisha-professional-portfolio.vercel.app/)** · [View the résumé](resume.pdf) · [GitHub profile](https://github.com/Trisharcc20)
+[Visit the portfolio](https://trisha-professional-portfolio.vercel.app/) · [Download the résumé](resume.pdf) · [GitHub profile](https://github.com/Trisharcc20)
 
-A static site with a filterable project gallery and an on-demand explorer for additional GitHub repositories. The featured projects are bundled with the page, so they stay available even if the GitHub API is rate-limited.
+A personal portfolio for my work in machine learning, computer vision and backend engineering. The project gallery opens with Verdant, CarbonX, credit card fraud detection and waste classification. Each project has a short technical overview and a source link where the code is public.
 
-## Preview locally
+## Run locally
 
-From the repository root, run `python -m http.server 8000` and open [localhost:8000](http://localhost:8000). No build or package installation is required.
+From the repository root, run `python -m http.server 8000` and visit [localhost:8000](http://localhost:8000). The site uses plain HTML, CSS and JavaScript. No build step or API key is required.
 
-## Edit the site
+## How the animation works
 
-| File | What to change |
+[particles.js](particles.js) draws the background on a canvas. Each particle has a position in a wave, a sphere and other patterns. The scroll position controls how far each point moves between those shapes. Pointer movement displaces nearby points, which ease back into place as the pointer moves away.
+
+The animation starts paused for visitors who prefer reduced motion. The home screen also has a pause control and a light/dark theme switch.
+
+## Update the site
+
+| File | Purpose |
 | --- | --- |
-| [index.html](index.html) | Introduction, experience, education and contact links |
-| [app.js](app.js) | Featured projects, filters, skills, navigation and repository loading |
-| [style.css](style.css) | Layout, colours, motion and mobile breakpoints |
+| [index.html](index.html) | Introduction, skills, experience, education and contact links |
+| [app.js](app.js) | Projects, filters, detail dialogs, navigation and GitHub repository discovery |
+| [style.css](style.css) | Themes, glass panels and responsive layouts |
 | [portrait.webp](portrait.webp) and [resume.pdf](resume.pdf) | Profile photo and downloadable résumé |
+| [OFL.txt](OFL.txt) | License for the bundled Manrope fonts |
 
-The repository explorer fetches public results in pages and skips projects already featured. When adding a card, match its repository name to GitHub so it appears only once.
+The featured projects are stored locally. Expanding the GitHub explorer requests additional public repositories, with a local list available if GitHub cannot be reached.
 
-## Publish and check
+## Deployment
 
-Deploy the root folder as a static site with no build command. Check the résumé download, mobile menu, category filters and project links. Load the additional repositories twice to confirm that refreshing replaces the list without duplicating it.
+Vercel serves the static files from the repository root. After a deployment, check the résumé download, navigation on a phone, project filters, source links and motion controls.
